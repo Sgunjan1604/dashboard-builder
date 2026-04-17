@@ -1,16 +1,468 @@
-# React + Vite
+# 🚀 Dynamic Dashboard Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application that allows users to create, edit, and manage a customizable dashboard by adding, moving, and resizing UI components such as text, images, and charts.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 Features
 
-## React Compiler
+* 🧩 Add multiple elements:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  * Text (editable content, font size, color)
+  * Image (URL-based)
+  * Chart (basic bar chart)
 
-## Expanding the ESLint configuration
+* 🖱 Drag and reposition elements on canvas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* 📐 Resize elements dynamically
+
+* 🎯 Select elements to edit properties
+
+* ❌ Delete elements
+
+* 💾 Save layout to backend (MySQL)
+
+* 🔄 Load saved layout on refresh
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+
+* React.js (Vite)
+* CSS (custom styling)
+* Chart.js (for charts)
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MySQL
+
+---
+
+## 📂 Project Structure
+
+```
+dashboard-builder/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── App.css
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── routes/
+│   └── server.js
+```
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone Repository
+
+```
+git clone <your-repo-link>
+cd dashboard-builder
+```
+
+---
+
+### 2️⃣ Setup Backend
+
+```
+cd backend
+npm install
+node server.js
+```
+
+---
+
+### 3️⃣ Setup Frontend
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+### 4️⃣ Database Setup (MySQL)
+
+Run the following SQL:
+
+```sql
+CREATE DATABASE dashboard_builder;
+
+USE dashboard_builder;
+
+CREATE TABLE layouts (
+  id INT PRIMARY KEY,
+  data JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO layouts (id, data) VALUES (1, '[]');
+```
+
+---
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description        |
+| ------ | -------- | ------------------ |
+| GET    | `/get`   | Fetch saved layout |
+| POST   | `/save`  | Save layout        |
+
+---
+
+## 📸 Notes
+
+* Images are currently added using URL-based sources.
+* Some placeholder image services (like picsum.photos) may return different images on refresh.
+* In a production system, images should be stored using stable URLs or file uploads.
+
+---
+
+## 🚀 Future Improvements
+
+* Upload images from local system
+* Multiple dashboards support
+* Undo/Redo functionality
+* Snap-to-grid alignment
+* Editable chart data
+
+---
+
+## 👨‍💻 Author
+
+**Gunjan Srivastava**
+
+---
+
+## 📌 Conclusion
+
+This project demonstrates a complete full-stack implementation of a dynamic dashboard builder with interactive UI, state management, and backend persistence.
+
+---
+# 🚀 Dynamic Dashboard Builder
+
+A full-stack web application that allows users to create, edit, and manage a customizable dashboard by adding, moving, and resizing UI components such as text, images, and charts.
+
+---
+
+## 📌 Features
+
+* 🧩 Add multiple elements:
+
+  * Text (editable content, font size, color)
+  * Image (URL-based)
+  * Chart (basic bar chart)
+
+* 🖱 Drag and reposition elements on canvas
+
+* 📐 Resize elements dynamically
+
+* 🎯 Select elements to edit properties
+
+* ❌ Delete elements
+
+* 💾 Save layout to backend (MySQL)
+
+* 🔄 Load saved layout on refresh
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+
+* React.js (Vite)
+* CSS (custom styling)
+* Chart.js (for charts)
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MySQL
+
+---
+
+## 📂 Project Structure
+
+```
+dashboard-builder/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── App.css
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── routes/
+│   └── server.js
+```
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone Repository
+
+```
+git clone <your-repo-link>
+cd dashboard-builder
+```
+
+---
+
+### 2️⃣ Setup Backend
+
+```
+cd backend
+npm install
+node server.js
+```
+
+---
+
+### 3️⃣ Setup Frontend
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+### 4️⃣ Database Setup (MySQL)
+
+Run the following SQL:
+
+```sql
+CREATE DATABASE dashboard_builder;
+
+USE dashboard_builder;
+
+CREATE TABLE layouts (
+  id INT PRIMARY KEY,
+  data JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO layouts (id, data) VALUES (1, '[]');
+```
+
+---
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description        |
+| ------ | -------- | ------------------ |
+| GET    | `/get`   | Fetch saved layout |
+| POST   | `/save`  | Save layout        |
+
+---
+
+## 📸 Notes
+
+* Images are currently added using URL-based sources.
+* Some placeholder image services (like picsum.photos) may return different images on refresh.
+* In a production system, images should be stored using stable URLs or file uploads.
+
+---
+
+## 🚀 Future Improvements
+
+* Upload images from local system
+* Multiple dashboards support
+* Undo/Redo functionality
+* Snap-to-grid alignment
+* Editable chart data
+
+---
+
+## 👨‍💻 Author
+
+**Gunjan Srivastava**
+
+---
+
+## 📌 Conclusion
+
+This project demonstrates a complete full-stack implementation of a dynamic dashboard builder with interactive UI, state management, and backend persistence.
+
+---
+# 🚀 Dynamic Dashboard Builder
+
+A full-stack web application that allows users to create, edit, and manage a customizable dashboard by adding, moving, and resizing UI components such as text, images, and charts.
+
+---
+
+## 📌 Features
+
+* 🧩 Add multiple elements:
+
+  * Text (editable content, font size, color)
+  * Image (URL-based)
+  * Chart (basic bar chart)
+
+* 🖱 Drag and reposition elements on canvas
+
+* 📐 Resize elements dynamically
+
+* 🎯 Select elements to edit properties
+
+* ❌ Delete elements
+
+* 💾 Save layout to backend (MySQL)
+
+* 🔄 Load saved layout on refresh
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+
+* React.js (Vite)
+* CSS (custom styling)
+* Chart.js (for charts)
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MySQL
+
+---
+
+## 📂 Project Structure
+
+```
+dashboard-builder/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── App.css
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── routes/
+│   └── server.js
+```
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone Repository
+
+```
+git clone <your-repo-link>
+cd dashboard-builder
+```
+
+---
+
+### 2️⃣ Setup Backend
+
+```
+cd backend
+npm install
+node server.js
+```
+
+---
+
+### 3️⃣ Setup Frontend
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+### 4️⃣ Database Setup (MySQL)
+
+Run the following SQL:
+
+```sql
+CREATE DATABASE dashboard_builder;
+
+USE dashboard_builder;
+
+CREATE TABLE layouts (
+  id INT PRIMARY KEY,
+  data JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO layouts (id, data) VALUES (1, '[]');
+```
+
+---
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description        |
+| ------ | -------- | ------------------ |
+| GET    | `/get`   | Fetch saved layout |
+| POST   | `/save`  | Save layout        |
+
+---
+
+## 📸 Notes
+
+* Images are currently added using URL-based sources.
+* Some placeholder image services (like picsum.photos) may return different images on refresh.
+* In a production system, images should be stored using stable URLs or file uploads.
+
+---
+
+## 🚀 Future Improvements
+
+* Upload images from local system
+* Multiple dashboards support
+* Undo/Redo functionality
+* Snap-to-grid alignment
+* Editable chart data
+
+---
+
+## 👨‍💻 Author
+
+**Gunjan Srivastava**
+
+---
+
+## 📌 Conclusion
+
+This project demonstrates a complete full-stack implementation of a dynamic dashboard builder with interactive UI, state management, and backend persistence.
+
+---
